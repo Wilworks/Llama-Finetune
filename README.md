@@ -4,24 +4,32 @@ A production-ready, modular pipeline for parameter-efficient finetuning (PEFT) o
 
 ## Project Structure
 
-```
-├── config.yaml            # Training & LoRA hyperparameter configuration
-├── dataset_example.jsonl  # Sample dialogue dataset showing required JSONL structure
-├── finetune.py            # Main training script (parses config.yaml)
-├── inference.py           # Evaluation/inference script (loads base + LoRA adapters)
+```text
+Llama Finetune/
+├── .gitignore             # Standard git exclusions for models, logs, and checkpoints
+├── README.md              # Documentation
 ├── requirements.txt       # Python library dependencies
 ├── run_finetune.bat       # Windows batch script helper for one-click training
 ├── run_finetune.sh        # Unix shell script helper for one-click training
-├── utils.py               # Modular dataset loading, formatting, and tokenization utilities
-└── .gitignore             # Standard git exclusions for models, logs, and checkpoints
+├── run_inference.bat      # Windows batch script helper for one-click evaluation
+├── run_inference.sh       # Unix shell script helper for one-click evaluation
+├── configs/
+│   └── config.yaml        # Training & LoRA hyperparameter configuration
+├── data/
+│   └── dataset_example.jsonl # Sample dialogue dataset showing required JSONL structure
+└── src/
+    ├── __init__.py        # Package initialization file
+    ├── finetune.py        # Main training script (parses configs/config.yaml)
+    ├── inference.py       # Evaluation/inference script (loads base + LoRA adapters)
+    └── utils.py           # Modular dataset loading, formatting, and tokenization utilities
 ```
 
 ## Features
 
-- **Configuration Driven**: All model, dataset, LoRA, and training parameters are kept out of the code, housed inside the customizable `config.yaml`.
-- **Modular Data Engineering**: Conversation formatting and tokenization are separated into `utils.py`, allowing easy modifications to input structures.
+- **Configuration Driven**: All model, dataset, LoRA, and training parameters are kept out of the code, housed inside the customizable `configs/config.yaml`.
+- **Modular Data Engineering**: Conversation formatting and tokenization are separated into `src/utils.py`, allowing easy modifications to input structures.
 - **Hardware Optimization**: Built-in support for CUDA automatic device mapping, low-precision floating-point formats, and gradient checkpointing to reduce VRAM consumption.
-- **Simple Evaluation**: Merges LoRA adapters and the base model seamlessly in `inference.py` to evaluate your customized outputs.
+- **Simple Evaluation**: Merges LoRA adapters and the base model seamlessly in `src/inference.py` to evaluate your customized outputs.
 
 ## Setup Instructions
 
@@ -40,9 +48,9 @@ pip install -r requirements.txt
 
 ### 2. Dataset Formatting
 
-The pipeline expects a JSONL dataset where each line represents a full conversation dialogue in chronological order. Place your dataset in the root folder (default name is `digital_wilfred_conversations.jsonl`, configurable in `config.yaml`).
+The pipeline expects a JSONL dataset where each line represents a full conversation dialogue in chronological order. Place your dataset in the `data/` folder (default example is `data/dataset_example.jsonl`, configurable in `configs/config.yaml`).
 
-Example structure (`dataset_example.jsonl`):
+Example structure (`data/dataset_example.jsonl`):
 ```json
 {"dialogue": [{"user": "Hello"}, {"assistant": "Hi Wilfred! How can I help you today?"}], "meta": {"source": "manual"}}
 {"dialogue": [{"user": "How does LoRA work?"}, {"assistant": "LoRA freezes the pre-trained model weights..."}], "meta": {"source": "manual"}}
@@ -52,10 +60,10 @@ Example structure (`dataset_example.jsonl`):
 
 ### 1. Train/Finetune
 
-To start the training run using your `config.yaml` options:
+To start the training run using your config file:
 
 ```bash
-python finetune.py --config config.yaml
+python src/finetune.py --config configs/config.yaml
 ```
 
 Alternatively, use the convenience scripts:
@@ -72,12 +80,16 @@ export HF_TOKEN="your_huggingface_write_token"
 Once training is complete, test the generated LoRA adapter outputs:
 
 ```bash
-python inference.py --adapter_dir ./finetuned_model --prompt "Hello, who are you?"
+python src/inference.py --adapter_dir ./finetuned_model --prompt "Hello, who are you?"
 ```
+
+Alternatively, use the convenience scripts:
+- **Unix**: `bash run_inference.sh`
+- **Windows**: `run_inference.bat`
 
 ## Hyperparameter Customization
 
-You can change models and adjust hyperparameters by editing `config.yaml`:
+You can change models and adjust hyperparameters by editing `configs/config.yaml`:
 
 - **`model.base_model`**: Hugging Face repository name (e.g. `TinyLlama/TinyLlama-1.1B-Chat-v1.0`).
 - **`lora.r`**: Rank dimension (lower reduces parameters, higher increases adapter capacity).

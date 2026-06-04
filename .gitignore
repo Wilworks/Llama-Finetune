@@ -18,4 +18,4 @@ logs/
 
 # Large datasets (excluding the example file)
 *.jsonl
-!dataset_example.jsonl
+!data/dataset_example.jsonl

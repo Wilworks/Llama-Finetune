@@ -1,3 +1,3 @@
 #!/bin/bash
-# Trigger the finetuning pipeline using config.yaml parameters
-python finetune.py --config config.yaml
+# Trigger the finetuning pipeline using configs/config.yaml parameters
+python src/finetune.py --config configs/config.yaml

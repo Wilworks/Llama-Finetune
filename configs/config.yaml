@@ -5,7 +5,8 @@ model:
   output_dir: "./finetuned_model"
 
 dataset:
-  path: "digital_wilfred_conversations.jsonl"
+  # Path to the dataset JSONL file relative to the project root
+  path: "data/dataset_example.jsonl"
   max_length: 256
 
 lora:

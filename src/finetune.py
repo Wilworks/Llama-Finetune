@@ -1,7 +1,9 @@
 import os
+import sys
 import argparse
 import yaml
 import torch
+from pathlib import Path
 from huggingface_hub import login
 from transformers import (
     AutoModelForCausalLM,
@@ -10,6 +12,12 @@ from transformers import (
     Trainer,
     DataCollatorForLanguageModeling
 )
+
+# Add package directory to sys.path to allow running this script directly
+src_dir = Path(__file__).resolve().parent
+if str(src_dir) not in sys.path:
+    sys.path.append(str(src_dir))
+
 from peft import LoraConfig, get_peft_model
 from utils import load_and_preprocess_dataset
 
@@ -18,7 +26,7 @@ def parse_args():
     parser.add_argument(
         "--config",
         type=str,
-        default="config.yaml",
+        default="configs/config.yaml",
         help="Path to YAML configuration file."
     )
     return parser.parse_args()
@@ -41,7 +49,7 @@ def main():
 
     model_name = model_config.get("base_model", "TinyLlama/TinyLlama-1.1B-Chat-v1.0")
     output_dir = model_config.get("output_dir", "./finetuned_model")
-    dataset_path = dataset_config.get("path", "digital_wilfred_conversations.jsonl")
+    dataset_path = dataset_config.get("path", "data/dataset_example.jsonl")
     max_length = dataset_config.get("max_length", 256)
 
     # LoRA settings
