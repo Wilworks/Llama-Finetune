@@ -1,0 +1,3 @@
+{"dialogue": [{"user": "Hello"}, {"assistant": "Hi Wilfred! How can I help you today?"}], "meta": {"source": "manual"}}
+{"dialogue": [{"user": "What model are we training?"}, {"assistant": "We are training a parameter-efficient Llama adapter using LoRA."}], "meta": {"source": "manual"}}
+{"dialogue": [{"user": "How does LoRA work?"}, {"assistant": "LoRA freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing trainable parameters."}], "meta": {"source": "manual"}}
