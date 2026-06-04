@@ -1,0 +1,26 @@
+# Llama Finetuning Configuration
+
+model:
+  base_model: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  output_dir: "./finetuned_model"
+
+dataset:
+  path: "digital_wilfred_conversations.jsonl"
+  max_length: 256
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  epochs: 6
+  batch_size: 2
+  learning_rate: 0.0002
+  gradient_accumulation_steps: 4
+  logging_steps: 10
+  eval_strategy: "epoch"
+  save_strategy: "epoch"
+  gradient_checkpointing: true
