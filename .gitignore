@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Training artifacts & logs
+finetuned_model/
+finetuned_model*/
+logs/
+
+# Secrets
+.env
+.env.local
+
+# Large datasets (excluding the example file)
+*.jsonl
+!dataset_example.jsonl
